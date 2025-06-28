@@ -51,4 +51,25 @@ Auth::guard('gateway')->attempt($credentials);
 
 The token is stored in the session and automatically refreshed when needed.
 
+## Built-in Controllers
 
+The package includes simple controllers for login, registration, logout and Socialite authentication. Typical routes look like this:
+
+```php
+Route::post('/login', \Kroderdev\LaravelMicroserviceCore\Http\Auth\LoginController::class);
+Route::post('/register', \Kroderdev\LaravelMicroserviceCore\Http\Auth\RegisterController::class);
+Route::post('/logout', \Kroderdev\LaravelMicroserviceCore\Http\Auth\LogoutController::class);
+Route::get('/socialite/{provider}/redirect', [\Kroderdev\LaravelMicroserviceCore\Http\Auth\SocialiteController::class, 'redirect']);
+Route::get('/socialite/{provider}/callback', [\Kroderdev\LaravelMicroserviceCore\Http\Auth\SocialiteController::class, 'callback']);
+```
+
+Each controller uses `AuthServiceClient` to talk to your API Gateway. You may override any controller by registering your own class in the route definition or binding a new implementation in the service container.
+
+## Customization
+
+- **User Model** – set `gateway_guard.user_model` in `config/microservice.php` to use your application's user class.
+- **Automatic Permission Loading** – toggle `gateway_guard.load_access` to automatically populate roles and permissions from `client->me()`.
+- **Cache TTL** – adjust `gateway_guard.me_cache_ttl` (in seconds) or via the `GATEWAY_ME_CACHE_TTL` environment variable. The TTL will never exceed the remaining lifetime of the JWT token.
+- **AuthServiceClient** – extend this class if your gateway uses different endpoints for login or registration.
+
+With these hooks you can tailor the guard and controllers to match your authentication service.
