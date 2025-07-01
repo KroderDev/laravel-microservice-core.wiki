@@ -1,9 +1,9 @@
-## Models
+# Models
 
 The package includes an abstract base model for calling your API gateway.
 Extend `Kroderdev\LaravelMicroserviceCore\Models\Model` to create a resource model.
 
-### Creating a model
+## Creating a model
 
 ```php
 use Kroderdev\LaravelMicroserviceCore\Models\Model as ApiModel;
@@ -24,7 +24,7 @@ class Article extends ApiModel
 }
 ```
 
-### Available methods
+## Available methods
 
 - `all()` – fetch a collection of models
 - `find($id)` – retrieve a model by its key
@@ -34,7 +34,7 @@ class Article extends ApiModel
 - `delete()` – remove via the API
 - `refresh()` – reload from the API
 
-### Traits
+## Traits
 
 The model already uses `ApiModelTrait` which provides helpers like `fromApiResponse`,
 `fromCollection` and `fromPaginatedResponse`.
