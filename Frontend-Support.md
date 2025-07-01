@@ -73,3 +73,7 @@ Each controller uses `AuthServiceClient` to talk to your API Gateway. You may ov
 - **AuthServiceClient** – extend this class if your gateway uses different endpoints for login or registration.
 
 With these hooks you can tailor the guard and controllers to match your authentication service.
+
+## Redirects
+
+Authentication controllers support optional redirects. If the request includes a `redirect` parameter it is honored; otherwise, non\u2013JSON requests will redirect to the URL stored by `redirect()->intended()` or to the value of `gateway_auth.default_redirect` (default `/`). Configure this setting in `config/microservice.php` or via the `GATEWAY_AUTH_DEFAULT_REDIRECT` environment variable.
