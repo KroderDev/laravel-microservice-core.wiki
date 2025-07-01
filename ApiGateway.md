@@ -1,6 +1,6 @@
 Configuration and helpers for communicating with your gateway service.
 
-## Configuration
+# Configuration
 
 Set the base URL of your gateway in `config/microservice.php`:
 
