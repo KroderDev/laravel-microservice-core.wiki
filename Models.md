@@ -39,3 +39,7 @@ The model already uses `ApiModelTrait` which provides helpers like `fromApiRespo
 
 User models that store roles and permissions can also use the `HasAccess` trait
 to gain `hasRole`, `hasPermissionTo` and related helpers.
+
+## Integration with ApiGateway
+
+By default, models are configured to fetch data directly from the ApiGateway. Ensure that your ApiGateway is properly set up and configured so that models can seamlessly interact with remote resources. This integration allows your models to retrieve and manipulate data consistently across your microservices architecture. For more details, see [ApiGateway].

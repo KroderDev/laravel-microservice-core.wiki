@@ -55,7 +55,9 @@ See [[Authorization]] for Blade helpers.
 
 ## LoadAccess
 
-Fetches the latest roles and permissions for the authenticated user when needed. Recommended for use with a centralized permission microservice, as it ensures access information is always up to date by triggering an API call. Use only when your service requires real-time access checks, since this may impact performance.
+By default, the `ValidateJwt` middleware will automatically load `roles` and `permissions` from the JWT payload if they are present.
+
+The `LoadAccess` middleware fetches the latest roles and permissions for the authenticated user when needed. This is recommended when using a centralized permission microservice, as it ensures access information is always up to date by triggering an API call. Use this middleware only if your service requires real-time access checks, since it may impact performance.
 
 ### Configuration
 
@@ -87,6 +89,7 @@ Route::middleware('role:admin')->delete('/posts/{id}', ...);
 
 ## Correlation ID
 Adds or propagates an `X-Correlation-ID` header for distributed tracing. This header helps track requests across multiple services for debugging and monitoring.
+If the incoming request already has the header, it will be reused; otherwise, a new UUID is generated. The header is added to both the request and the response.
 
 The correlation ID middleware is **enabled by default** for all API routes. To disable it, set the `correlation_id` alias to `null` or an empty string in your `middleware_aliases` configuration.
 
@@ -99,6 +102,12 @@ You can customize the header name and ID length in `config/microservice.php`:
     'header' => 'X-Correlation-ID', // Header name
     'length' => 36,                  // ID length (default: UUID)
 ],
+```
+
+#### Example Header
+
+```
+X-Correlation-ID: 123e4567-e89b-12d3-a456-426614174000
 ```
 
 ## Auth Middleware Group
