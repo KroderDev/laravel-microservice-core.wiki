@@ -1,5 +1,3 @@
-# Middleware
-
 The package ships with several middleware components. Enable or rename them in `config/microservice.php` under `middleware_aliases`.
 
 Set an alias to `null` or an empty string to disable registration.
@@ -14,7 +12,7 @@ Set an alias to `null` or an empty string to disable registration.
 ],
 ```
 
-## JWT Authentication
+# JWT Authentication
 
 Validates incoming JWT tokens and attaches the decoded payload to the request.
 
@@ -22,7 +20,7 @@ Validates incoming JWT tokens and attaches the decoded payload to the request.
 Route::middleware('jwt.auth')->get('/profile', fn () => auth()->user());
 ```
 
-### Configuration
+## Configuration
 
 JWT authentication is configured in `config/microservice.php` under the `auth` key:
 
@@ -55,11 +53,11 @@ Adjust these settings as needed for your authentication requirements.
 
 See [[Authorization]] for Blade helpers.
 
-## LoadAccess
+# LoadAccess
 
 Fetches the latest roles and permissions for the authenticated user when needed. Recommended for use with a centralized permission microservice, as it ensures access information is always up to date by triggering an API call. Use only when your service requires real-time access checks, since this may impact performance.
 
-### Configuration
+## Configuration
 
 You can configure the permissions cache duration and the endpoint used to fetch permissions in `config/microservice.php`:
 
@@ -73,26 +71,26 @@ You can configure the permissions cache duration and the endpoint used to fetch 
 
 Adjust these settings to balance performance and real-time accuracy according to your application's needs.
 
-## Permission Middleware
+# Permission Middleware
 Restricts access based on user permissions.
 
 ```php
 Route::middleware('permission:posts.create')->post('/posts', ...);
 ```
 
-## Role Middleware
+# Role Middleware
 Restricts access based on user roles.
 
 ```php
 Route::middleware('role:admin')->delete('/posts/{id}', ...);
 ```
 
-## Correlation ID
+# Correlation ID
 Adds or propagates an `X-Correlation-ID` header for distributed tracing. This header helps track requests across multiple services for debugging and monitoring.
 
 The correlation ID middleware is **enabled by default** for all API routes. To disable it, set the `correlation_id` alias to `null` or an empty string in your `middleware_aliases` configuration.
 
-### Configuration
+## Configuration
 
 You can customize the header name and ID length in `config/microservice.php`:
 
@@ -103,7 +101,7 @@ You can customize the header name and ID length in `config/microservice.php`:
 ],
 ```
 
-## Auth Middleware Group
+# Auth Middleware Group
 Use `microservice.auth` to run both JWT validation and permission loading in one step.
 
 ```php
