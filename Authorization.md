@@ -1,5 +1,3 @@
-# Authorization
-
 The package integrates with Laravel's Gate, enabling Blade directives to check roles and permissions.
 
 ```blade
