@@ -1,5 +1,3 @@
-# Models
-
 The package includes an abstract base model for calling your API gateway.
 Extend `Kroderdev\LaravelMicroserviceCore\Models\Model` to create a resource model.
 
