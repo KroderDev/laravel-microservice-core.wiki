@@ -21,6 +21,14 @@ class Article extends ApiModel
     protected static string $endpoint = '/posts';
 }
 ```
+### Remote model generator
+
+Run the command with `--remote` to create a model that already extends the package base model:
+
+```bash
+php artisan make:model Order --remote
+```
+
 
 ## Available methods
 
