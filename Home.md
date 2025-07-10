@@ -18,4 +18,5 @@ composer require kroderdev/laravel-microservice-core
 - [[Frontend-Support]]
 - [[Endpoints]]
 - [[Models]]
+- [[Controllers]]
 
