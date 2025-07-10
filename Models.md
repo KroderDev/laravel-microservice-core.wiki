@@ -50,4 +50,26 @@ to gain `hasRole`, `hasPermissionTo` and related helpers.
 
 ## Integration with ApiGateway
 
-By default, models are configured to fetch data directly from the ApiGateway. Ensure that your ApiGateway is properly set up and configured so that models can seamlessly interact with remote resources. This integration allows your models to retrieve and manipulate data consistently across your microservices architecture. For more details, see [ApiGateway].
+By default, models are configured to fetch data directly from the ApiGateway. Ensure that your ApiGateway is properly set up and configured so that models can seamlessly interact with remote resources. This integration allows your models to retrieve and manipulate data consistently across your microservices architecture. For more details, see [ApiGateway].## Defining relations
+
+Models can automatically hydrate nested relations by defining the `$apiRelations` property. It maps relation names from the API to local model classes:
+
+```php
+class Post extends ApiModel
+{
+    protected $fillable = ['id', 'title', 'comments'];
+
+    protected static array $apiRelations = [
+        'comments' => Comment::class,
+    ];
+}
+```
+
+For nested structures or custom property names you can provide a callback that receives the relation value and must return a collection or model instance:
+
+```php
+protected static array $apiRelations = [
+    'author' => fn ($data) => User::fromApiResponse($data['profile']),
+];
+```
+The mapping is applied when calling `fromApiResponse`, `fromCollection` or `fromPaginatedResponse`.
