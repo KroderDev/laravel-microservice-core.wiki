@@ -57,6 +57,8 @@ By default, models are configured to fetch data directly from the ApiGateway. En
 Models can automatically hydrate nested relations by defining the `$apiRelations` property. It maps relation names from the API to local model classes:
 
 ```php
+use Kroderdev\LaravelMicroserviceCore\Models\Model as ApiModel;
+
 class Post extends ApiModel
 {
     protected $fillable = ['id', 'title', 'comments'];
@@ -70,8 +72,29 @@ class Post extends ApiModel
 For nested structures or custom property names you can provide a callback that receives the relation value and must return a collection or model instance:
 
 ```php
-protected static array $apiRelations = [
-    'author' => fn ($data) => User::fromApiResponse($data['profile']),
-];
+use Kroderdev\LaravelMicroserviceCore\Models\Model as ApiModel;
+
+class Post extends ApiModel
+{
+    protected $fillable = ['id', 'title', 'comments'];
+
+    protected static array $apiRelations = [
+        'comments' => Comment::class,
+        'author' => 'mapAuthor',
+        'likes' => 'mapLikes',
+    ];
+
+    protected static function mapAuthor(array $data): User
+    {
+        return User::fromApiResponse($data['profile']);
+    }
+
+    protected static function mapLikes(array $data): Collection
+    {
+        return collect($data)->map(function ($item) {
+            return new Like($item);
+        });
+    }
+}
 ```
 The mapping is applied when calling `fromApiResponse`, `fromCollection` or `fromPaginatedResponse`.
