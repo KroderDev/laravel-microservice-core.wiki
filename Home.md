@@ -1,4 +1,4 @@
-# Welcome to the laravel-microservice-core wiki!
+# Welcome to the Laravel Microservice Core wiki!
 
 A toolkit that turns **Laravel 12** into a lightweight base for distributed microservices.
 
