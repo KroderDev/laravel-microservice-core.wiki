@@ -40,6 +40,25 @@ JWT authentication is configured in `config/microservice.php` under the `auth` k
 
     // Prefix expected before the JWT token in the header (default: 'Bearer').
     'prefix' => 'Bearer',
+
+    // Claim used as the authenticated user's identifier.
+    'user_identifier_claim' => env('JWT_USER_IDENTIFIER_CLAIM', 'id'),
+
+    // Optional paths (dot notation) to role/permission claims.
+    'roles_claim' => env('JWT_ROLES_CLAIM'),
+    'permissions_claim' => env('JWT_PERMISSIONS_CLAIM'),
+
+    // OpenID Connect provider configuration (Keycloak-ready).
+    'oidc' => [
+        'enabled' => env('OIDC_ENABLED', false),
+        'jwks_url' => env('OIDC_JWKS_URL'),
+        'client_id' => env('OIDC_CLIENT_ID'),
+        'primary_roles_claim' => env('OIDC_PRIMARY_ROLES_CLAIM', 'realm_access.roles'),
+        'client_roles_claim' => env('OIDC_CLIENT_ROLES_CLAIM', 'resource_access.{client}.roles'),
+        'map_client_roles_to_permissions' => env('OIDC_MAP_CLIENT_ROLES_TO_PERMISSIONS', true),
+        'map_primary_roles_to_permissions' => env('OIDC_MAP_PRIMARY_ROLES_TO_PERMISSIONS', false),
+        'prefer_gateway_permissions' => env('OIDC_PREFER_GATEWAY_PERMISSIONS', false),
+    ],
 ],
 ```
 
@@ -48,6 +67,9 @@ JWT authentication is configured in `config/microservice.php` under the `auth` k
 - **jwt_cache_ttl**: Duration (in seconds) to cache JWT keys.
 - **header**: HTTP header name to read the JWT from (e.g., `Authorization`).
 - **prefix**: Prefix before the JWT in the header (e.g., `Bearer`).
+- **user_identifier_claim**: Claim used as the authenticated user's unique identifier. Defaults to `id`; set to `sub` for OIDC providers such as Keycloak.
+- **roles_claim / permissions_claim**: Optional dot-notation paths to flattened role or permission arrays when custom mappers are used.
+- **oidc**: Enable JWKS downloads, map client roles, and decide whether the gateway remains the authority for permissions.
 
 Adjust these settings as needed for your authentication requirements.
 
@@ -72,6 +94,8 @@ You can configure the permissions cache duration and the endpoint used to fetch 
 - **permissions_endpoint**: The API endpoint used to fetch the user's roles and permissions. This endpoint is typically exposed via the ApiGateway and configured using the `PERMISSIONS_ENDPOINT` environment variable.
 
 Adjust these settings to balance performance and real-time accuracy according to your application's needs.
+
+When `OIDC_ENABLED=true` and `OIDC_PREFER_GATEWAY_PERMISSIONS=false`, `LoadAccess` skips the gateway call if the JWT already supplies roles or permissions, preventing redundant network round-trips in OIDC-first deployments.
 
 ## Permission Middleware
 Restricts access based on user permissions.
